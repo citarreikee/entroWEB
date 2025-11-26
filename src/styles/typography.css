@@ -1,0 +1,273 @@
+/* ============================================
+   Google Antigravity Typography System
+   从原网站精确提取的排版类
+   ============================================ */
+
+/* ==========================================
+   Font Import - Google Fonts
+   ========================================== */
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@300;400;500;700&display=swap');
+
+/* ==========================================
+   Base Typography Setup
+   ========================================== */
+body {
+  font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-weight: 400;
+  color: var(--theme-surface-on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 450;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--theme-surface-on-surface-variant);
+  text-decoration: none;
+  transition: color 0.2s var(--ease-out-cubic);
+}
+
+a:hover {
+  color: var(--theme-text-link-states-hovered);
+}
+
+/* ==========================================
+   Landing Main Text (Hero Title)
+   ========================================== */
+.landing-main {
+  font-size: var(--landing-main-text-size);
+  line-height: var(--landing-main-text-line-height);
+  letter-spacing: var(--landing-main-text-letter-spacing);
+  font-weight: 400;
+}
+
+@media (max-width: 425px) {
+  .landing-main {
+    font-size: 3rem;
+  }
+}
+
+/* ==========================================
+   Heading Scale (00 to 9)
+   ========================================== */
+
+/* Heading 00 - Largest */
+.heading-00 {
+  font-size: var(--9xl-size);
+  line-height: var(--9xl-line-height);
+  letter-spacing: var(--9xl-letter-spacing);
+  font-weight: 400;
+}
+
+/* Heading 0 */
+.heading-0 {
+  font-size: var(--8xl-size);
+  line-height: var(--8xl-line-height);
+  letter-spacing: var(--8xl-letter-spacing);
+  font-weight: 400;
+}
+
+/* Heading 1 */
+.heading-1 {
+  font-size: var(--7xl-size);
+  line-height: var(--7xl-line-height);
+  letter-spacing: var(--7xl-letter-spacing);
+  font-weight: 400;
+}
+
+/* Heading 2 */
+.heading-2 {
+  font-size: var(--6xl-size);
+  line-height: var(--6xl-line-height);
+  letter-spacing: var(--6xl-letter-spacing);
+  font-weight: 400;
+}
+
+/* Heading 3 */
+.heading-3 {
+  font-size: var(--5xl-size);
+  line-height: var(--5xl-line-height);
+  letter-spacing: var(--5xl-letter-spacing);
+  font-weight: 400;
+}
+
+/* Heading 4 */
+.heading-4 {
+  font-size: var(--4xl-size);
+  line-height: var(--4xl-line-height);
+  letter-spacing: var(--4xl-letter-spacing);
+  font-weight: 400;
+}
+
+/* Heading 5 */
+.heading-5 {
+  font-size: var(--3xl-size);
+  line-height: var(--3xl-line-height);
+  letter-spacing: var(--3xl-letter-spacing);
+  font-weight: 400;
+}
+
+/* Heading 6 */
+.heading-6 {
+  font-size: var(--2xl-size);
+  line-height: var(--2xl-line-height);
+  letter-spacing: var(--2xl-letter-spacing);
+  font-weight: 400;
+}
+
+/* Heading 7 */
+.heading-7 {
+  font-size: var(--xl-size);
+  line-height: var(--xl-line-height);
+  letter-spacing: var(--xl-letter-spacing);
+  font-weight: 400;
+}
+
+/* Heading 8 */
+.heading-8 {
+  font-size: var(--lg-size);
+  line-height: var(--lg-line-height);
+  letter-spacing: var(--lg-letter-spacing);
+  font-weight: 400;
+}
+
+/* Heading 9 */
+.heading-9 {
+  font-size: var(--md-size);
+  line-height: var(--md-line-height);
+  letter-spacing: var(--md-letter-spacing);
+  font-weight: 400;
+}
+
+/* ==========================================
+   Body Text
+   ========================================== */
+.body {
+  font-size: var(--base-size);
+  line-height: var(--base-line-height);
+  letter-spacing: var(--base-letter-spacing);
+  font-weight: 370;
+}
+
+.body strong {
+  font-weight: 600;
+}
+
+.body em {
+  font-style: italic;
+}
+
+.body code {
+  font-family: 'Courier New', monospace;
+  background-color: rgba(0, 0, 0, 0.05);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.body a {
+  color: #1a73e8;
+  text-decoration: underline;
+}
+
+.body a:hover {
+  color: #1557b0;
+}
+
+.body h2 {
+  margin-top: var(--space-2xl);
+}
+
+.body h3 {
+  margin-top: var(--space-xl);
+}
+
+/* ==========================================
+   Caption & Small Text
+   ========================================== */
+.caption {
+  font-size: var(--sm-size);
+  line-height: var(--sm-line-height);
+  letter-spacing: var(--sm-letter-spacing);
+  font-weight: 370;
+}
+
+.small {
+  font-size: var(--xs-size);
+  line-height: var(--xs-line-height);
+  letter-spacing: var(--xs-letter-spacing);
+  font-weight: 370;
+}
+
+/* ==========================================
+   Code Text
+   ========================================== */
+.code {
+  font-size: var(--sm-size);
+  line-height: var(--sm-line-height);
+  letter-spacing: var(--sm-letter-spacing);
+  font-family: 'Courier New', monospace;
+}
+
+/* ==========================================
+   Call to Action Text
+   ========================================== */
+.call-to-action {
+  font-size: var(--cta-size);
+  line-height: var(--cta-line-height);
+  letter-spacing: var(--cta-letter-spacing);
+  font-weight: 400;
+}
+
+.call-to-action--nav {
+  cursor: pointer;
+  font-size: var(--cta-sm-size);
+  line-height: var(--cta-sm-line-height);
+  letter-spacing: var(--cta-sm-letter-spacing);
+  font-weight: 400;
+}
+
+/* ==========================================
+   Special Text Styles
+   ========================================== */
+.special-text {
+  color: var(--palette-grey-1200);
+  font-family: 'Google Sans Code', 'Courier New', monospace;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: -0.08px;
+}
+
+.second-line {
+  color: var(--palette-grey-800);
+}
+
+/* ==========================================
+   Symbol/Icon Font
+   ========================================== */
+.symbol {
+  font-family: 'Material Symbols Outlined';
+  font-size: var(--symbol-font, 24px);
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 48;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'liga';
+}

@@ -1,0 +1,27 @@
+/* ============================================
+   Google Antigravity - Main Stylesheet
+   100% 还原原网站的设计系统
+   ============================================ */
+
+/* Design System Core - 必须首先加载 */
+@import './styles/design-tokens.css';
+
+/* Typography System - 排版系统 */
+@import './styles/typography.css';
+
+/* Grid System - 12列响应式网格 */
+@import './styles/grid-system.css';
+
+/* Animations & Effects - 动画和交互效果 */
+@import './styles/animations.css';
+
+/* Utilities & Components - 工具类和通用组件 */
+@import './styles/utilities.css';
+
+/* Material Symbols - Icon Font */
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
+/* Tailwind CSS - 保留用于快速原型 */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

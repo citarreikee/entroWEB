@@ -1,0 +1,256 @@
+/* ============================================
+   Google Antigravity Grid System
+   12列响应式网格系统（从原网站精确提取）
+   ============================================ */
+
+/* ==========================================
+   Container
+   ========================================== */
+.container {
+  max-width: calc(1728px + var(--page-margin) * 2);
+  margin: 0 auto;
+  padding: 0 var(--page-margin);
+}
+
+/* ==========================================
+   Grid Container
+   ========================================== */
+.grid-container {
+  width: 100%;
+  max-width: calc(var(--breakpoint-max) + var(--page-margin) * 2);
+  margin: 0 auto;
+  padding: 0 var(--page-margin);
+}
+
+/* ==========================================
+   Grid Row
+   ========================================== */
+.grid-row {
+  display: flex;
+  flex-flow: var(--grid-flex-flow, row) wrap;
+  margin-left: calc(-1 * var(--grid-gutter) / 2);
+  margin-right: calc(-1 * var(--grid-gutter) / 2);
+  gap: var(--grid-gap, 0);
+}
+
+/* ==========================================
+   Grid Column Base
+   ========================================== */
+.grid-col {
+  flex: 1 1 auto;
+  padding-left: calc(var(--grid-gutter) / 2);
+  padding-right: calc(var(--grid-gutter) / 2);
+}
+
+/* ==========================================
+   Mobile First - XS (4 columns)
+   Default: up to 425px
+   ========================================== */
+.col-xs-1 {
+  flex-basis: 25%;
+  max-width: 25%;
+}
+
+.col-xs-2 {
+  flex-basis: 50%;
+  max-width: 50%;
+}
+
+.col-xs-3 {
+  flex-basis: 75%;
+  max-width: 75%;
+}
+
+.col-xs-4 {
+  flex-basis: 100%;
+  max-width: 100%;
+}
+
+/* ==========================================
+   SM Breakpoint (8 columns)
+   min-width: 768px
+   ========================================== */
+@media (min-width: 768px) {
+  .col-sm-1 {
+    flex-basis: 12.5%;
+    max-width: 12.5%;
+  }
+
+  .col-sm-2 {
+    flex-basis: 25%;
+    max-width: 25%;
+  }
+
+  .col-sm-3 {
+    flex-basis: 37.5%;
+    max-width: 37.5%;
+  }
+
+  .col-sm-4 {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+
+  .col-sm-5 {
+    flex-basis: 62.5%;
+    max-width: 62.5%;
+  }
+
+  .col-sm-6 {
+    flex-basis: 75%;
+    max-width: 75%;
+  }
+
+  .col-sm-7 {
+    flex-basis: 87.5%;
+    max-width: 87.5%;
+  }
+
+  .col-sm-8 {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+}
+
+/* ==========================================
+   MD Breakpoint (12 columns)
+   min-width: 1024px
+   ========================================== */
+@media (min-width: 1024px) {
+  .col-md-1 {
+    flex-basis: 8.3333333333%;
+    max-width: 8.3333333333%;
+  }
+
+  .col-md-2 {
+    flex-basis: 16.6666666667%;
+    max-width: 16.6666666667%;
+  }
+
+  .col-md-3 {
+    flex-basis: 25%;
+    max-width: 25%;
+  }
+
+  .col-md-4 {
+    flex-basis: 33.3333333333%;
+    max-width: 33.3333333333%;
+  }
+
+  .col-md-5 {
+    flex-basis: 41.6666666667%;
+    max-width: 41.6666666667%;
+  }
+
+  .col-md-6 {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+
+  .col-md-7 {
+    flex-basis: 58.3333333333%;
+    max-width: 58.3333333333%;
+  }
+
+  .col-md-8 {
+    flex-basis: 66.6666666667%;
+    max-width: 66.6666666667%;
+  }
+
+  .col-md-9 {
+    flex-basis: 75%;
+    max-width: 75%;
+  }
+
+  .col-md-10 {
+    flex-basis: 83.3333333333%;
+    max-width: 83.3333333333%;
+  }
+
+  .col-md-11 {
+    flex-basis: 91.6666666667%;
+    max-width: 91.6666666667%;
+  }
+
+  .col-md-12 {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+
+  /* Column Offsets */
+  .col-md-offset-1 {
+    margin-left: 8.3333333333%;
+  }
+
+  .col-md-offset-2 {
+    margin-left: 16.6666666667%;
+  }
+
+  .col-md-offset-3 {
+    margin-left: 25%;
+  }
+
+  .col-md-offset-4 {
+    margin-left: 33.3333333333%;
+  }
+
+  .col-md-offset-5 {
+    margin-left: 41.6666666667%;
+  }
+
+  .col-md-offset-6 {
+    margin-left: 50%;
+  }
+
+  .col-md-offset-7 {
+    margin-left: 58.3333333333%;
+  }
+
+  .col-md-offset-8 {
+    margin-left: 66.6666666667%;
+  }
+
+  .col-md-offset-9 {
+    margin-left: 75%;
+  }
+
+  .col-md-offset-10 {
+    margin-left: 83.3333333333%;
+  }
+
+  .col-md-offset-11 {
+    margin-left: 91.6666666667%;
+  }
+}
+
+/* ==========================================
+   Sticky Left Container
+   用于滚动固定布局
+   ========================================== */
+.sticky-left-container {
+  display: grid;
+}
+
+.sticky-left-container > * {
+  align-self: start;
+}
+
+.sticky-left-container .sticky-element {
+  position: sticky;
+  z-index: 10;
+}
+
+/* ==========================================
+   Responsive Visibility Utilities
+   ========================================== */
+@media (max-width: 1024px) {
+  .hidden-sm {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .hidden-xs {
+    display: none !important;
+  }
+}
