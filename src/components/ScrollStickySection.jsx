@@ -40,7 +40,7 @@ const ScrollStickySection = ({ sections }) => {
              style={{
                background: 'var(--theme-surface-surface)',
                paddingBottom: 'var(--space-3xl)',
-               paddingTop: 'var(--space-7xl)'
+               paddingTop: 'max(var(--space-7xl), calc(50vh + 150px))'
              }}>
       <div className="container">
         {/* Mobile Layout: Simple Vertical Stack */}
@@ -88,14 +88,6 @@ const ScrollStickySection = ({ sections }) => {
                       {section.description}
                     </p>
                   )}
-
-                  {isLast && (
-                    <div style={{ marginTop: 'var(--space-3xl)' }}>
-                      <button className="btn-secondary">
-                        Explore Product
-                      </button>
-                    </div>
-                  )}
                 </div>
               </div>
             );
@@ -141,14 +133,6 @@ const ScrollStickySection = ({ sections }) => {
                           {section.description}
                         </p>
                       )}
-
-                      {isLast && (
-                        <div style={{ marginTop: 'var(--space-3xl)' }}>
-                          <button className="btn-secondary">
-                            Explore Product
-                          </button>
-                        </div>
-                      )}
                     </div>
                   </div>
                 );
@@ -159,9 +143,10 @@ const ScrollStickySection = ({ sections }) => {
             <div className="grid-col col-xs-4 col-sm-4 col-md-6 relative sticky-left-container">
               <div className="sticky-element"
                    style={{
-                     top: '20vh',
-                     height: '75vh',
-                     maxHeight: '900px',
+                     top: '50%',
+                     transform: 'translateY(-50%)',
+                     height: '60vh',
+                     maxHeight: '800px',
                      display: 'flex',
                      alignItems: 'center',
                      justifyContent: 'center'

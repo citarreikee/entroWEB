@@ -5,6 +5,7 @@ const Navigation = () => {
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,9 +40,12 @@ const Navigation = () => {
         <div className="flex items-center" style={{ gap: 'var(--space-4xl)' }}>
           {/* Logo */}
           <a href="#home" className="flex items-center transition" style={{ gap: 'var(--space-sm)' }}>
-            <img src="/mighty.png" alt="EntropyField Mighty" className="w-6 h-6" />
-            <span className="call-to-action--nav" style={{ color: 'var(--theme-surface-on-surface)' }}>
-              EntropyField Mighty
+            <img src="/mighty.png" alt="EntropyField Mighty AI" className="w-6 h-6" />
+            <span className="call-to-action--nav hidden sm:block" style={{ color: 'var(--theme-surface-on-surface)' }}>
+              EntropyField Mighty AI
+            </span>
+            <span className="call-to-action--nav sm:hidden" style={{ color: 'var(--theme-surface-on-surface)' }}>
+              Mighty AI
             </span>
           </a>
 
@@ -74,17 +78,17 @@ const Navigation = () => {
                 <div className="absolute"
                      style={{
                        top: '100%',
-                       left: 0,
-                       right: 0,
-                       width: '100vw',
-                       marginLeft: 'calc(-50vw + 50%)',
+                       left: '50%',
+                       transform: 'translateX(-50%)',
                        paddingTop: 'var(--space-md)',
                        paddingBottom: 'var(--space-lg)',
-                       pointerEvents: 'auto'
+                       pointerEvents: 'auto',
+                       minWidth: '600px',
+                       maxWidth: '90vw',
+                       zIndex: 1000
                      }}
                      onMouseEnter={() => setUseCasesOpen(true)}
                      onMouseLeave={() => setUseCasesOpen(false)}>
-                  <div className="container">
                     <div style={{
                       background: 'var(--theme-surface-surface)',
                       borderRadius: 'var(--shape-corner-lg)',
@@ -92,9 +96,7 @@ const Navigation = () => {
                       border: '1px solid var(--theme-outline-variant)',
                       padding: 'var(--space-lg) var(--space-xl)',
                       animation: 'dropdown-appear 300ms ease-out forwards',
-                      transformOrigin: 'top center',
-                      margin: '0 auto',
-                      maxWidth: '960px'
+                      transformOrigin: 'top center'
                     }}>
                       <style>{`
                         @keyframes dropdown-appear {
@@ -218,7 +220,6 @@ const Navigation = () => {
                         </div>
                       </div>
                     </div>
-                  </div>
                 </div>
               )}
             </div>
@@ -362,31 +363,6 @@ const Navigation = () => {
                                e.currentTarget.style.background = 'transparent';
                                e.currentTarget.querySelector('svg').style.transform = 'translateX(0)';
                              }}>
-                            <span>Changelog</span>
-                            <svg style={{
-                              width: '16px',
-                              height: '16px',
-                              transition: 'transform 200ms ease-out'
-                            }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                            </svg>
-                          </a>
-
-                          <a href="#" className="dropdown-item flex items-center transition call-to-action--nav"
-                             style={{
-                               padding: 'var(--space-sm) var(--space-xs)',
-                               borderRadius: 'var(--shape-corner-sm)',
-                               color: 'var(--theme-surface-on-surface)',
-                               gap: 'var(--space-xs)'
-                             }}
-                             onMouseEnter={(e) => {
-                               e.currentTarget.style.background = 'var(--theme-surface-surface-container)';
-                               e.currentTarget.querySelector('svg').style.transform = 'translateX(4px)';
-                             }}
-                             onMouseLeave={(e) => {
-                               e.currentTarget.style.background = 'transparent';
-                               e.currentTarget.querySelector('svg').style.transform = 'translateX(0)';
-                             }}>
                             <span>Support</span>
                             <svg style={{
                               width: '16px',
@@ -406,32 +382,121 @@ const Navigation = () => {
           </div>
         </div>
 
-        {/* Download Button */}
-        <a href="#download"
-           className="btn-primary hidden md:flex"
-           style={{
-             padding: '8px 20px',
-             textDecoration: 'none',
-             alignItems: 'center',
-             gap: 'var(--space-xs)',
-             transition: 'background-color 0.2s ease, color 0.2s ease',
-             flexShrink: 0,
-             whiteSpace: 'nowrap'
-           }}
-           onMouseEnter={(e) => {
-             e.currentTarget.style.backgroundColor = 'var(--palette-grey-800)';
-             e.currentTarget.style.color = 'var(--palette-grey-0)';
-           }}
-           onMouseLeave={(e) => {
-             e.currentTarget.style.backgroundColor = '';
-             e.currentTarget.style.color = '';
-           }}>
-          <span>Download</span>
-          <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-        </a>
+        {/* Mobile Menu Button */}
+        <button
+          className="md:hidden flex items-center justify-center"
+          style={{
+            width: '40px',
+            height: '40px',
+            padding: '8px',
+            background: 'transparent',
+            border: 'none',
+            cursor: 'pointer',
+            color: 'var(--theme-surface-on-surface)'
+          }}
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle menu"
+        >
+          {mobileMenuOpen ? (
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          ) : (
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          )}
+        </button>
       </div>
+
+      {/* Mobile Menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden absolute top-full left-0 right-0 z-40"
+             style={{
+               background: 'var(--theme-surface-surface)',
+               borderTop: '1px solid var(--theme-outline-variant)',
+               boxShadow: '0 10px 40px rgba(0, 0, 0, 0.1)',
+               maxHeight: 'calc(100vh - var(--nav-height))',
+               overflowY: 'auto'
+             }}>
+          <div className="container"
+               style={{
+                 padding: 'var(--space-lg) var(--space-md)'
+               }}>
+            <a href="#product"
+               className="block call-to-action--nav transition"
+               style={{
+                 color: 'var(--theme-surface-on-surface)',
+                 padding: 'var(--space-md) 0',
+                 borderBottom: '1px solid var(--theme-outline-variant)'
+               }}
+               onClick={() => setMobileMenuOpen(false)}>
+              Product
+            </a>
+
+            <a href="#use-cases"
+               className="block call-to-action--nav transition"
+               style={{
+                 color: 'var(--theme-surface-on-surface)',
+                 padding: 'var(--space-md) 0',
+                 borderBottom: '1px solid var(--theme-outline-variant)'
+               }}
+               onClick={() => setMobileMenuOpen(false)}>
+              Use Cases
+            </a>
+
+            <a href="#pricing"
+               className="block call-to-action--nav transition"
+               style={{
+                 color: 'var(--theme-surface-on-surface)',
+                 padding: 'var(--space-md) 0',
+                 borderBottom: '1px solid var(--theme-outline-variant)'
+               }}
+               onClick={() => setMobileMenuOpen(false)}>
+              Pricing
+            </a>
+
+            <a href="#blog"
+               className="block call-to-action--nav transition"
+               style={{
+                 color: 'var(--theme-surface-on-surface)',
+                 padding: 'var(--space-md) 0',
+                 borderBottom: '1px solid var(--theme-outline-variant)'
+               }}
+               onClick={() => setMobileMenuOpen(false)}>
+              Blog
+            </a>
+
+            <div style={{ paddingTop: 'var(--space-md)' }}>
+              <p className="small" style={{
+                color: 'var(--theme-surface-on-surface-variant)',
+                fontWeight: 600,
+                marginBottom: 'var(--space-sm)'
+              }}>
+                Resources
+              </p>
+              <a href="#"
+                 className="block caption transition"
+                 style={{
+                   color: 'var(--theme-surface-on-surface)',
+                   padding: 'var(--space-sm) 0'
+                 }}
+                 onClick={() => setMobileMenuOpen(false)}>
+                Documentation
+              </a>
+              <a href="#"
+                 className="block caption transition"
+                 style={{
+                   color: 'var(--theme-surface-on-surface)',
+                   padding: 'var(--space-sm) 0'
+                 }}
+                 onClick={() => setMobileMenuOpen(false)}>
+                Support
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </nav>
   );
 };

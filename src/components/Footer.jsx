@@ -34,27 +34,9 @@ const Footer = () => {
               margin: 0
             }}>
               <li style={{ marginBottom: 'var(--space-md)' }}>
-                <a href="#download" className="caption transition"
-                   style={{ color: 'var(--theme-text-link-states-enabled)' }}>
-                  Download
-                </a>
-              </li>
-              <li style={{ marginBottom: 'var(--space-md)' }}>
-                <a href="#product" className="caption transition"
-                   style={{ color: 'var(--theme-text-link-states-enabled)' }}>
-                  Product
-                </a>
-              </li>
-              <li style={{ marginBottom: 'var(--space-md)' }}>
                 <a href="#" className="caption transition"
                    style={{ color: 'var(--theme-text-link-states-enabled)' }}>
                   Docs
-                </a>
-              </li>
-              <li style={{ marginBottom: 'var(--space-md)' }}>
-                <a href="#" className="caption transition"
-                   style={{ color: 'var(--theme-text-link-states-enabled)' }}>
-                  Changelog
                 </a>
               </li>
             </ul>

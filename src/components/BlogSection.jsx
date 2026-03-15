@@ -1,45 +1,11 @@
+import { Link } from 'react-router-dom';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { blogPosts } from '../data/blogData';
 
 const BlogSection = () => {
   const [titleRef, titleVisible] = useScrollAnimation({ threshold: 0.3 });
   const [card1Ref, card1Visible] = useScrollAnimation({ threshold: 0.2 });
   const [card2Ref, card2Visible] = useScrollAnimation({ threshold: 0.2 });
-
-  const blogs = [
-    {
-      title: 'Nano Banana Pro in Google Antigravity',
-      date: 'Nov 21, 2025',
-      category: 'Product',
-      image: 'bg-black',
-      content: (
-        <div className="flex flex-col items-center justify-center h-full text-white"
-             style={{ padding: 'var(--space-xl)' }}>
-          <div className="w-12 h-12 bg-gradient-to-br from-blue-500 via-purple-500 to-blue-600 rounded"
-               style={{ marginBottom: 'var(--space-md)' }}></div>
-          <h3 className="heading-7" style={{ color: 'white', marginBottom: 'var(--space-sm)' }}>
-            Google Antigravity
-          </h3>
-          <p className="body" style={{ color: 'white' }}>x</p>
-          <p className="heading-7" style={{ color: 'white' }}>Nano Banana Pro🍌</p>
-        </div>
-      ),
-    },
-    {
-      title: 'Introducing Google Antigravity',
-      date: 'Nov 19, 2025',
-      category: 'Product',
-      image: 'bg-gradient-to-br from-gray-900 to-black',
-      content: (
-        <div className="flex items-center justify-center h-full"
-             style={{ padding: 'var(--space-xl)' }}>
-          <div className="w-40 h-40 bg-gradient-to-br from-blue-500 via-purple-500 to-blue-600" style={{
-            clipPath: 'polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%)',
-            borderRadius: '10%'
-          }}></div>
-        </div>
-      ),
-    },
-  ];
 
   return (
     <section className="relative"
@@ -52,47 +18,73 @@ const BlogSection = () => {
       <div className="container">
         <div
           ref={titleRef}
-          className={`flex items-center justify-between scroll-fade-in ${titleVisible ? 'visible' : ''}`}
+          className={`scroll-fade-in ${titleVisible ? 'visible' : ''}`}
           style={{ marginBottom: 'var(--space-3xl)' }}
         >
           <h2 className="heading-3" style={{ color: 'var(--theme-surface-on-surface)' }}>
             Latest Blogs
           </h2>
-          <button className="btn-secondary" style={{ padding: '10px 20px' }}>
-            View blog
-          </button>
         </div>
 
         <div className="grid-row" style={{ marginBottom: 'var(--space-3xl)' }}>
-          {blogs.map((blog, index) => {
+          {blogPosts.map((blog, index) => {
             const cardRef = index === 0 ? card1Ref : card2Ref;
             const cardVisible = index === 0 ? card1Visible : card2Visible;
             const staggerClass = index === 0 ? '' : 'stagger-2';
 
             return (
-              <div
-                key={index}
+              <Link
+                key={blog.id}
+                to={`/blog/${blog.slug}`}
                 ref={cardRef}
                 className={`grid-col col-xs-4 col-sm-2 col-md-3 cursor-pointer group scroll-scale ${staggerClass} ${cardVisible ? 'visible' : ''}`}
+                style={{ textDecoration: 'none' }}
               >
-                {/* Blog Image - Square */}
-                <div className={`w-full aspect-square ${blog.image} overflow-hidden`}
+                {/* Blog Preview Card */}
+                <div className="w-full aspect-square bg-gradient-to-br from-blue-50 to-purple-50 overflow-hidden"
                      style={{
                        borderRadius: 'var(--shape-corner-md)',
-                       marginBottom: 'var(--space-md)'
+                       marginBottom: 'var(--space-md)',
+                       padding: 'var(--space-3xl)',
+                       display: 'flex',
+                       flexDirection: 'column',
+                       justifyContent: 'space-between',
+                       border: '1px solid var(--theme-outline-variant)',
+                       transition: 'transform 300ms ease-out, box-shadow 300ms ease-out'
+                     }}
+                     onMouseEnter={(e) => {
+                       e.currentTarget.style.transform = 'translateY(-4px)';
+                       e.currentTarget.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
+                     }}
+                     onMouseLeave={(e) => {
+                       e.currentTarget.style.transform = 'translateY(0)';
+                       e.currentTarget.style.boxShadow = 'none';
                      }}>
-                  {blog.content}
+                  <div>
+                    <div className="small" style={{
+                      color: 'var(--theme-text-link-states-enabled)',
+                      marginBottom: 'var(--space-md)',
+                      fontWeight: 600
+                    }}>
+                      {blog.category}
+                    </div>
+                    <h3 className="heading-7" style={{
+                      color: 'var(--theme-surface-on-surface)',
+                      lineHeight: 1.3
+                    }}>
+                      {blog.title.split(':')[0]}
+                    </h3>
+                  </div>
+                  <div className="caption" style={{
+                    color: 'var(--theme-surface-on-surface-variant)',
+                    lineHeight: 1.5
+                  }}>
+                    {blog.subtitle}
+                  </div>
                 </div>
 
                 {/* Blog Info */}
                 <div>
-                  <h3 className="heading-8 transition"
-                      style={{
-                        color: 'var(--theme-surface-on-surface)',
-                        marginBottom: 'var(--space-sm)'
-                      }}>
-                    {blog.title}
-                  </h3>
                   <div className="flex items-center small"
                        style={{
                          gap: 'var(--space-sm)',
@@ -103,28 +95,14 @@ const BlogSection = () => {
                     <span>•</span>
                     <span>{blog.category}</span>
                   </div>
-                  <a href="#" className="arrow-link caption"
+                  <span className="arrow-link caption"
                      style={{ color: 'var(--theme-surface-on-surface)' }}>
                     Read blog
-                  </a>
+                  </span>
                 </div>
-              </div>
+              </Link>
             );
           })}
-        </div>
-
-        {/* Navigation using carousel-nav */}
-        <div className="carousel-nav">
-          <button>
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <button>
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
         </div>
       </div>
     </section>

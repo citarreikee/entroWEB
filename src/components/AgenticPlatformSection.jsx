@@ -32,7 +32,7 @@ const AgenticPlatformSection = () => {
             }}
           >
             <TypingText
-              text="EntropyField Mighty is our agentic IoT platform, evolving the device control panel into the agent-first era."
+              text="EntropyField Mighty AI is our agentic IoT platform, evolving the device control panel into the agent-first era."
               speed={30}
               delay={300}
             />

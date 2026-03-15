@@ -54,7 +54,7 @@ const DeveloperCarousel = () => {
           </div>
 
           {/* Right-aligned paragraph */}
-          <p className="caption hidden md:block"
+          <p className="body hidden md:block"
              style={{
                color: 'var(--theme-surface-on-surface-variant)',
                maxWidth: '480px',
@@ -101,7 +101,7 @@ const DeveloperCarousel = () => {
 
               {/* Text Below */}
               <div>
-                <h3 className="body"
+                <h3 className="heading-7"
                     style={{
                       color: 'var(--theme-surface-on-surface)',
                       fontWeight: 500,
@@ -109,7 +109,7 @@ const DeveloperCarousel = () => {
                     }}>
                   {dev.type}
                 </h3>
-                <p className="caption"
+                <p className="body"
                    style={{
                      color: 'var(--theme-surface-on-surface-variant)',
                      marginBottom: 'var(--space-md)',
@@ -117,7 +117,7 @@ const DeveloperCarousel = () => {
                    }}>
                   {dev.description}
                 </p>
-                <a href="#" className="arrow-link caption"
+                <a href="#" className="body arrow-link"
                    style={{ color: 'var(--theme-surface-on-surface)' }}>
                   View case
                 </a>
@@ -179,7 +179,7 @@ const DeveloperCarousel = () => {
             <div className="flex items-start justify-between"
                  style={{ marginBottom: 'var(--space-lg)' }}>
               <div style={{ flex: 1 }}>
-                <h3 className="body"
+                <h3 className="heading-7"
                     style={{
                       color: 'var(--theme-surface-on-surface)',
                       fontWeight: 500,
@@ -187,7 +187,7 @@ const DeveloperCarousel = () => {
                     }}>
                   {developers[currentSlide].type}
                 </h3>
-                <p className="caption"
+                <p className="body"
                    style={{
                      color: 'var(--theme-surface-on-surface-variant)',
                      marginBottom: 'var(--space-md)',
@@ -196,7 +196,7 @@ const DeveloperCarousel = () => {
                    }}>
                   {developers[currentSlide].description}
                 </p>
-                <a href="#" className="arrow-link caption"
+                <a href="#" className="body arrow-link"
                    style={{ color: 'var(--theme-surface-on-surface)' }}>
                   View case
                 </a>
